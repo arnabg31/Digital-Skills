@@ -7,52 +7,51 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Hind Siliguri',sans-serif;background:#f6f5ec;color:#09090b;font-size:20px;line-height:1.7}
-header{background:linear-gradient(135deg,#22302a,#455f51);color:#fff;padding:2.4rem 1.5rem 2rem;border-bottom:5px solid #99cb38}
+body{font-family:'Hind Siliguri',sans-serif;background:#f8fcfc;color:#09090b;font-size:20px;line-height:1.7}
+header{background:linear-gradient(135deg,#062c30,#0b3c41);color:#fff;padding:2.4rem 1.5rem 2rem;border-bottom:5px solid #d97706}
 .wrap{max-width:1100px;margin:0 auto}
 .pill{display:inline-block;background:rgba(255,255,255,.22);padding:.35rem 1rem;border-radius:999px;font-size:1rem;font-weight:700;margin:0 .5rem .6rem 0}
 h1{font-size:2.3rem;line-height:1.25;font-weight:800}
-header p{font-size:1.2rem;font-weight:600;color:#eeece0;margin-top:.4rem}
+header p{font-size:1.2rem;font-weight:600;color:#f1f8f9;margin-top:.4rem}
 main{max-width:1100px;margin:0 auto;padding:2.5rem 1.5rem 3rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:1.6rem}
-a.card{display:flex;flex-direction:column;gap:.7rem;background:#fff;border:2px solid #98a590;border-left:8px solid #37a76f;border-radius:12px;padding:1.8rem;text-decoration:none;color:inherit;box-shadow:0 4px 14px rgba(23,34,28,.06);transition:transform .15s,box-shadow .15s}
-a.card.m1{border-left-color:#1d9d5d}
-a.card.m3{border-left-color:#99cb38}
+a.card{display:flex;flex-direction:column;gap:.7rem;background:#fff;border:2px solid #93b5b9;border-left:8px solid #18c9dd;border-radius:12px;padding:1.8rem;text-decoration:none;color:inherit;box-shadow:0 4px 14px rgba(14,40,43,.06);transition:transform .15s,box-shadow .15s}
+a.card.m1{border-left-color:#04a4b6}
+a.card.m3{border-left-color:#d97706}
 a.card.m4{border-left-color:#059669}
 a.card.m5{border-left-color:#7c3aed}
 a.card.m6{border-left-color:#dc2626}
 a.card.m7{border-left-color:#0d9488}
 a.card.m8{border-left-color:#db2777}
 a.card.m9{border-left-color:#ea580c}
-a.card:hover,a.card:focus-visible{transform:translateY(-3px);box-shadow:0 8px 22px rgba(23,34,28,.14);outline:none}
-.num{font-size:1rem;font-weight:800;color:#37a76f}
-.m1 .num{color:#1e804f}
-.m3 .num{color:#63a537}
+a.card:hover,a.card:focus-visible{transform:translateY(-3px);box-shadow:0 8px 22px rgba(14,40,43,.14);outline:none}
+.num{font-size:1rem;font-weight:800;color:#18c9dd}
+.m1 .num{color:#0b8693}
+.m3 .num{color:#b45309}
 .m4 .num{color:#047857}
 .m5 .num{color:#6d28d9}
 .m6 .num{color:#b91c1c}
 .m7 .num{color:#0f766e}
 .m8 .num{color:#be185d}
 .m9 .num{color:#c2410c}
-.card h2{font-size:1.6rem;font-weight:800;color:#273b31;line-height:1.35}
-.en{font-size:1.05rem;color:#4f5e53;font-weight:600}
+.card h2{font-size:1.6rem;font-weight:800;color:#08525a;line-height:1.35}
+.en{font-size:1.05rem;color:#46666a;font-weight:600}
 .units{font-size:1.05rem;font-weight:600;padding-left:1.2rem}
-.go{margin-top:auto;align-self:flex-start;background:#2b3d33;color:#fff;padding:.55rem 1.3rem;border-radius:8px;font-weight:700;font-size:1.05rem}
-footer{background:#22302a;color:#fff;text-align:center;padding:1.8rem 1rem;font-weight:600}
+.go{margin-top:auto;align-self:flex-start;background:#06393e;color:#fff;padding:.55rem 1.3rem;border-radius:8px;font-weight:700;font-size:1.05rem}
+footer{background:#062c30;color:#fff;text-align:center;padding:1.8rem 1rem;font-weight:600}
 @media (max-width:768px){body{font-size:18px}header{padding:1.6rem 1rem 1.3rem}h1{font-size:1.7rem}header p{font-size:1.05rem}main{padding:1.4rem 0.9rem 2rem;gap:1.2rem}a.card{padding:1.3rem}.card h2{font-size:1.35rem}.pill{font-size:.85rem}}
 @media (max-width:480px){h1{font-size:1.45rem}.go{align-self:stretch;text-align:center}}
 @media (min-width:1600px){body{font-size:22px}.wrap,main{max-width:1400px}}
 @media (min-width:1200px){.wrap,main{max-width:1480px}main{grid-template-columns:repeat(4,minmax(0,1fr));gap:1.3rem}a.card{padding:1.4rem}.card h2{font-size:1.3rem}.units{font-size:1rem}}
 body{overflow-x:hidden;overflow-wrap:anywhere}
-a.card.m1{border-left-color:#455f51!important}.m1 .num{color:#2f4a3c!important}a.card.m3{border-left-color:#63a537!important}.m3 .num{color:#3f7a1f!important}a.card.m4{border-left-color:#37a76f!important}.m4 .num{color:#1f7a4d!important}a.card.m5{border-left-color:#44c1a3!important}.m5 .num{color:#238a72!important}a.card.m6{border-left-color:#4eb3cf!important}.m6 .num{color:#2a7f99!important}a.card.m7{border-left-color:#51c3f9!important}.m7 .num{color:#1d84b8!important}a.card.m8{border-left-color:#99cb38!important}.m8 .num{color:#5f8a14!important}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#2b3d33">
+<meta name="theme-color" content="#06393e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ডিজিটাল স্কিল">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="apple-touch-icon" href="apple-touch-icon-v2.png">
-<link rel="icon" type="image/png" href="favicon-v2.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@700;800&display=swap" rel="stylesheet">
 <style>.d1{font-family:"Noto Sans Bengali","Hind Siliguri",sans-serif;font-weight:800;font-size:1.15em;line-height:1;display:inline-block}</style>
 </head>
@@ -63,8 +62,8 @@ a.card.m1{border-left-color:#455f51!important}.m1 .num{color:#2f4a3c!important}a
 <p>সূচিপত্র — পিরিয়ড ৩ · মোট ২৮ ঘণ্টা, <span class="d1">১</span>৪টি মডিউল (প্রতিটি ২ ঘণ্টা)। মডিউল বেছে নিন, ক্লিক করলে পাঠ খুলবে</p>
 </div></header>
 <main>
-<div id="installBox" style="display:none;grid-column:1/-1;margin:0 auto 4px;width:100%;max-width:720px;padding:12px 16px;border-radius:12px;background:#fff;border:2px solid #2b3d33;text-align:center">
-<button id="installBtn" style="display:none;background:#2b3d33;color:#fff;border:0;border-radius:10px;padding:10px 18px;font-size:16px;font-family:inherit;cursor:pointer">📲 হোম স্ক্রিনে যুক্ত করুন (অ্যাপ হিসেবে ইনস্টল)</button>
+<div id="installBox" style="display:none;grid-column:1/-1;margin:0 auto 4px;width:100%;max-width:720px;padding:12px 16px;border-radius:12px;background:#fff;border:2px solid #06393e;text-align:center">
+<button id="installBtn" style="display:none;background:#06393e;color:#fff;border:0;border-radius:10px;padding:10px 18px;font-size:16px;font-family:inherit;cursor:pointer">📲 হোম স্ক্রিনে যুক্ত করুন (অ্যাপ হিসেবে ইনস্টল)</button>
 <div id="fileHint" style="display:none;font-size:15px;line-height:1.6">ℹ️ অ্যাপ হিসেবে ইনস্টল করতে এই ফোল্ডারটি https ওয়েবসাইটে (যেমন Netlify, GitHub Pages) আপলোড করে সেখান থেকে খুলতে হবে।</div>
 <div id="iosHint" style="display:none;font-size:15px;line-height:1.6">📲 iPhone/iPad-এ: Safari-র <b>Share (⬆️)</b> বাটন → <b>"Add to Home Screen"</b> চাপুন।</div>
 </div>

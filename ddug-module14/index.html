@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="bn">   
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>মডিউল ১৪ — IT / ডিজিটাল স্কিল</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --primary-blue: #06393e;
+            --primary-accent: #18c9dd; 
+            --title-bn: #854d0e;
+            --title-en: #08525a; 
+            --bg-canvas: #f8fcfc; 
+            --bg-card: #ffffff;
+            --text-heading: #000000; 
+            --text-body: #09090b; 
+            --border-ui: #93b5b9; 
+            --radius-box: 12px;
+            --shadow-subtle: 0 4px 14px rgba(14,40,43, 0.06);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background-color: var(--bg-canvas);
+            color: var(--text-body);
+            line-height: 1.8;
+            font-size: 21px;
+            -webkit-font-smoothing: antialiased;
+            padding-bottom: 95px;
+        }
+
+        .site-header {
+            background: linear-gradient(135deg, #062c30 0%, #0b3c41 100%);
+            color: #ffffff;
+            padding: 2.2rem 1.5rem 1.8rem;
+            border-bottom: 5px solid #d97706;
+        }
+        .header-content {
+            max-width: 1240px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+        .badge-row { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+        .badge-pill {
+            background: rgba(255,255,255, 0.22);
+            padding: 0.4rem 1rem;
+            border-radius: 999px;
+            font-size: 1rem;
+            font-weight: 700; 
+            color: #ffffff;
+        }
+        .badge-pill.status {
+            background: #16a34a;
+            color: #ffffff;
+            font-weight: 800;
+        }
+        .main-title {
+            font-size: 2.4rem;
+            font-weight: 800;
+            line-height: 1.25;
+            color: #ffffff;
+        }
+        .sub-title {
+            font-size: 1.25rem;
+            color: #f1f8f9;
+            max-width: 1000px;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem 3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 3.5rem;
+        }
+
+        .hub-nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(255,255,255, 0.98);
+            backdrop-filter: blur(8px);
+            padding: 0.9rem;
+            border-radius: 12px;
+            border: 2px solid var(--border-ui);
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            box-shadow: 0 4px 14px rgba(14,40,43, 0.08);
+        }
+        .nav-btn {
+            background: #ffffff;
+            border: 2px solid var(--border-ui);
+            color: var(--primary-blue);
+            padding: 0.6rem 1.3rem;
+            border-radius: 8px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .nav-btn:hover {
+            background: var(--primary-blue);
+            color: #ffffff;
+            border-color: var(--primary-blue);
+        }
+
+        /* Central Trainer Video Manager Panel */
+        .trainer-hub-panel {
+            background: #ffffff;
+            border: 2px solid #cadfe2;
+            border-left: 8px solid #18c9dd;
+            border-radius: var(--radius-box);
+            padding: 1.4rem 1.8rem;
+            box-shadow: var(--shadow-subtle);
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+        .trainer-hub-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+        .trainer-hub-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+        }
+        .trainer-hub-badge {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #047857;
+            background: #ecfdf5;
+            border: 1.5px solid #6ee7b7;
+            padding: 0.25rem 0.8rem;
+            border-radius: 999px;
+        }
+        .trainer-hub-controls {
+            display: flex;
+            gap: 0.7rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .trainer-hub-controls select,
+        .trainer-hub-controls input {
+            padding: 0.6rem 0.9rem;
+            font-size: 1.05rem;
+            font-family: inherit;
+            border-radius: 8px;
+            border: 1.5px solid var(--border-ui);
+            background: #ffffff;
+            color: #09090b;
+        }
+        .trainer-hub-controls input {
+            flex: 1;
+            min-width: 260px;
+        }
+        .btn-save-vid {
+            background: #16a34a;
+            color: #ffffff;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            font-size: 1.05rem;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .btn-save-vid:hover { background: #15803d; }
+        .btn-preview-vid {
+            background: #18c9dd;
+            color: #ffffff;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            font-size: 1.05rem;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .btn-preview-vid:hover { background: #1aa3b3; }
+        .btn-reset-vid {
+            background: #fef2f2;
+            color: #b91c1c;
+            border: 1.5px solid #fca5a5;
+            padding: 0.6rem 1rem;
+            font-size: 1.05rem;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .btn-reset-vid:hover { background: #fee2e2; }
+
+        .unit-section { display: flex; flex-direction: column; gap: 1.8rem; }
+
+        .section-header-block {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+        .header-bn {
+            font-size: 2.05rem;
+            color: var(--title-bn);
+            font-weight: 800;
+            line-height: 1.3;
+        }
+        .header-en {
+            font-size: 1.45rem;
+            color: var(--title-en);
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            line-height: 1.3;
+        }
+
+        .subhead-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+            border-bottom: 2px solid #cadfe2;
+            padding-bottom: 0.8rem;
+        }
+
+        .subhead-block {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+        .subhead-bn {
+            font-size: 1.6rem;
+            color: var(--title-bn);
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .subhead-en {
+            font-size: 1.22rem;
+            color: var(--title-en);
+            font-weight: 700;
+            padding-left: 2.3rem;
+            letter-spacing: 0.3px;
+        }
+
+        .unit-banner {
+            background: #ffffff;
+            padding: 2rem 2.2rem;
+            border-radius: var(--radius-box);
+            border-left: 8px solid var(--primary-accent);
+            border-top: 1.5px solid var(--border-ui);
+            border-right: 1.5px solid var(--border-ui);
+            border-bottom: 1.5px solid var(--border-ui);
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            box-shadow: var(--shadow-subtle);
+        }
+        .unit-banner.u2 { border-left-color: #059669; }
+        .unit-banner.u3 { border-left-color: #d97706; }
+
+        .banner-top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            border-bottom: 2px solid #e2eff0;
+            padding-bottom: 1.2rem;
+        }
+
+        .banner-buttons, .sub-buttons {
+            display: flex;
+            gap: 0.6rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-ui {
+            padding: 0.55rem 1.15rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            white-space: nowrap;
+        }
+
+        .btn-textbook {
+            background: #effdff;
+            color: #18c9dd;
+            border: 2px solid #5ceefe;
+        }
+        .btn-textbook:hover {
+            background: #18c9dd;
+            color: #ffffff;
+        }
+
+        .btn-audio {
+            background: #ecfdf5;
+            color: #047857;
+            border: 2px solid #34d399;
+        }
+        .btn-audio:hover {
+            background: #059669;
+            color: #ffffff;
+        }
+
+        .btn-video {
+            background: #fff7ed;
+            color: #c2410c;
+            border: 2px solid #fb923c;
+        }
+        .btn-video:hover {
+            background: #ea580c;
+            color: #ffffff;
+        }
+
+        .btn-trainer-add {
+            background: #f8fcfc;
+            color: #325256;
+            border: 2px dashed #93b5b9;
+        }
+        .btn-trainer-add:hover {
+            background: #e2eff0;
+            color: #0e282b;
+            border-color: #46666a;
+        }
+        .btn-trainer-add.has-saved {
+            background: #ecfdf5;
+            color: #047857;
+            border: 2px solid #10b981;
+        }
+
+        .unit-intro-p {
+            width: 100%;
+            font-size: 1.25rem;
+            color: #09090b;
+            font-weight: 600;
+            line-height: 1.85;
+            text-align: justify;
+        }
+
+        .flow-summary-box {
+            background: #ecfdf5;
+            border: 2px solid #6ee7b7;
+            border-left: 8px solid #059669;
+            border-radius: var(--radius-box);
+            padding: 1.4rem 1.8rem;
+            font-size: 1.25rem;
+            color: #064e3b;
+            line-height: 1.85;
+            font-weight: 600;
+        }
+        .flow-summary-box strong {
+            color: #022c22;
+            font-weight: 800;
+        }
+
+        .flow-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.25rem;
+        }
+        @media (max-width: 960px) { .flow-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 550px) { .flow-grid { grid-template-columns: 1fr; } }
+
+        .flow-card {
+            background: #ffffff;
+            border: 2px solid var(--border-ui);
+            border-radius: var(--radius-box);
+            padding: 1.6rem 1.3rem;
+            position: relative;
+            box-shadow: 0 2px 8px rgba(14,40,43, 0.04);
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+        .flow-step-num {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.8rem;
+            font-size: 2.6rem;
+            font-weight: 800;
+            color: #cadfe2;
+            line-height: 1;
+        }
+        .flow-card h4 {
+            color: #0b3c41;
+            font-size: 1.35rem;
+            font-weight: 800;
+            line-height: 1.35;
+            position: relative;
+            z-index: 2;
+        }
+        .flow-card p {
+            font-size: 1.12rem;
+            color: #09090b;
+            font-weight: 600;
+            line-height: 1.7;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.1rem;
+        }
+        .cat-box {
+            background: #ffffff;
+            border: 2px solid var(--border-ui);
+            border-radius: 8px;
+            padding: 1.3rem;
+            border-left: 6px solid #059669;
+            box-shadow: 0 2px 6px rgba(14,40,43, 0.03);
+        }
+        .cat-box strong {
+            display: block;
+            color: #064e3b;
+            font-size: 1.3rem;
+            margin-bottom: 0.4rem;
+            font-weight: 800;
+        }
+        .cat-box span {
+            font-size: 1.12rem;
+            color: #09090b;
+            font-weight: 600;
+            display: block;
+            line-height: 1.65;
+        }
+
+        .content-card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1.4rem;
+        }
+        .operation-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-box);
+            border: 2px solid var(--border-ui);
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+            box-shadow: 0 2px 8px rgba(14,40,43, 0.03);
+        }
+        .card-header-inner { display: flex; align-items: center; gap: 0.85rem; }
+        .card-icon {
+            font-size: 1.8rem;
+            background: #f1f8f9;
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            border: 1.5px solid var(--border-ui);
+        }
+        .operation-card h4 {
+            font-size: 1.32rem;
+            color: var(--text-heading);
+            font-weight: 800;
+        }
+        .operation-card p {
+            font-size: 1.1rem;
+            color: #1d393c;
+            font-weight: 600;
+            line-height: 1.7;
+        }
+
+        .checklist-container {
+            background: #ffffff;
+            border: 2.5px solid var(--border-ui);
+            border-radius: var(--radius-box);
+            padding: 2.2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.4rem;
+            box-shadow: var(--shadow-subtle);
+        }
+
+        .chk-header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            border-bottom: 2px solid #e2eff0;
+            padding-bottom: 1.2rem;
+        }
+
+        .chk-sub-guide {
+            background: #fdf6ec;
+            border: 1.5px solid #fed7aa;
+            border-left: 6px solid #d97706;
+            border-radius: 8px;
+            padding: 1.1rem 1.4rem;
+            font-size: 1.18rem;
+            color: #431407;
+            font-weight: 600;
+            line-height: 1.75;
+        }
+
+        .progress-bar-bg {
+            background: #e2eff0;
+            border-radius: 999px;
+            height: 14px;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            background: #16a34a;
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .chk-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.2rem;
+            padding: 1.25rem 1.4rem;
+            border-radius: 10px;
+            background: #f8fcfc;
+            border: 2px solid var(--border-ui);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .chk-item:hover { background: #f1f8f9; }
+        .chk-item.checked {
+            background: #f0fdf4;
+            border-color: #22c55e;
+        }
+        .chk-item input {
+            margin-top: 0.3rem;
+            width: 26px;
+            height: 26px;
+            accent-color: #16a34a;
+            cursor: pointer;
+        }
+        .chk-item-content {
+            font-size: 1.22rem;
+            color: #000000;
+            line-height: 1.7;
+        }
+        .chk-item-content strong {
+            color: #000000;
+            font-size: 1.28rem;
+            font-weight: 800;
+            display: inline;
+        }
+        .chk-item-content span {
+            color: #09090b;
+            font-weight: 600;
+            display: inline;
+        }
+
+        .bottom-audio-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: #062c30;
+            color: #ffffff;
+            padding: 0.8rem 1.5rem;
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 -4px 15px rgba(0,0,0, 0.3);
+            z-index: 999;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+        .bottom-audio-bar.active { display: flex; }
+        .player-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+        .player-status-sub {
+            font-size: 0.85rem;
+            color: #91f4ff;
+            font-weight: 500;
+        }
+        .player-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex: 1;
+            max-width: 550px;
+        }
+        .player-controls audio {
+            width: 100%;
+            height: 40px;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(14,40,43, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+            z-index: 1000;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal-card {
+            background: #ffffff;
+            border-radius: var(--radius-box);
+            max-width: 880px;
+            width: 100%;
+            max-height: 88vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 25px 35px -5px rgba(0,0,0, 0.4);
+        }
+        .modal-header {
+            padding: 1.4rem 2rem;
+            border-bottom: 2px solid var(--border-ui);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .modal-header h3 { font-size: 1.55rem; color: #000000; font-weight: 800; }
+        .close-btn { background: none; border: none; font-size: 2.2rem; cursor: pointer; color: #46666a; line-height: 1; }
+        .close-btn:hover { color: #000000; }
+        .modal-body { padding: 2rem; overflow-y: auto; line-height: 1.85; font-size: 1.2rem; color: #09090b; }
+        .modal-body h4 { color: var(--primary-blue); font-size: 1.4rem; margin-top: 1.3rem; margin-bottom: 0.5rem; border-left: 5px solid var(--primary-accent); padding-left: 0.7rem; font-weight: 800; }
+        .modal-body h4:first-child { margin-top: 0; }
+        .modal-body p { margin-bottom: 0.9rem; font-weight: 500; }
+        .modal-body ul, .modal-body ol { padding-left: 1.8rem; margin-bottom: 1rem; }
+        .modal-body li { margin-bottom: 0.5rem; font-weight: 500; }
+        .highlight-box { background: #effdff; border: 2px solid #bef8ff; padding: 1.2rem 1.4rem; border-radius: 8px; margin: 1.2rem 0; color: #1b818d; font-weight: 600; }
+        .tip-box { background: #fefce8; border: 2px solid #fef08a; padding: 1.2rem 1.4rem; border-radius: 8px; margin: 1.2rem 0; color: #713f12; font-weight: 600; }
+
+        .video-box-wrap {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            background: #000000;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 1.2rem;
+        }
+        .video-box-wrap iframe,
+        .video-box-wrap video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+        .trainer-bar {
+            background: #f1f8f9;
+            padding: 1rem 1.2rem;
+            border-radius: 8px;
+            border: 1.5px solid var(--border-ui);
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+        .trainer-bar-title {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: #0e282b;
+        }
+        .trainer-input-row {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+        .trainer-input-row input {
+            flex: 1;
+            min-width: 260px;
+            padding: 0.55rem 0.9rem;
+            font-size: 1.05rem;
+            border-radius: 6px;
+            border: 1.5px solid #93b5b9;
+            font-family: inherit;
+        }
+        .trainer-input-row button {
+            background: #16a34a;
+            color: #ffffff;
+            border: none;
+            padding: 0.55rem 1.2rem;
+            font-size: 1.05rem;
+            font-weight: 700;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .trainer-input-row button:hover {
+            background: #15803d;
+        }
+
+        .site-footer {
+            background: #062c30;
+            color: #ffffff;
+            padding: 2.2rem 1.5rem;
+            text-align: center;
+            font-size: 1.15rem;
+            font-weight: 600;
+        }
+
+        /* ---- Module 3 additions ---- */
+        .flow-grid.grid-auto { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+        .lo-box { background:#fff; border:2px solid var(--border-ui); border-left:8px solid #18c9dd; border-radius:var(--radius-box); padding:1.6rem 1.9rem; box-shadow:var(--shadow-subtle); }
+        .lo-box h3 { font-size:1.5rem; color:var(--primary-blue); font-weight:800; margin-bottom:0.2rem; }
+        .lo-box .lo-en { font-size:1.05rem; color:#46666a; font-weight:600; margin-bottom:0.8rem; }
+        .lo-box ul { list-style:none; display:grid; grid-template-columns:repeat(auto-fit, minmax(380px, 1fr)); gap:0.55rem 1.8rem; }
+        .lo-box li { font-size:1.12rem; font-weight:600; line-height:1.65; padding-left:1.9rem; position:relative; }
+        .lo-box li::before { content:"✔"; position:absolute; left:0; color:#16a34a; font-weight:800; }
+        @media (max-width:560px) { .lo-box ul { grid-template-columns:1fr; } }
+        .note-box { background:#fefce8; border:2px solid #fde047; border-left:8px solid #d97706; border-radius:var(--radius-box); padding:1.3rem 1.8rem; font-size:1.2rem; font-weight:600; line-height:1.8; }
+        .note-box strong { color:#854d0e; font-weight:800; }
+        .note-box ul { padding-left:1.5rem; margin-top:0.4rem; }
+        .note-box li { margin-bottom:0.3rem; }
+        .warn-box { background:#fef2f2; border:2px solid #fca5a5; border-left:8px solid #dc2626; border-radius:var(--radius-box); padding:1.3rem 1.8rem; font-size:1.2rem; font-weight:600; line-height:1.8; color:#450a0a; }
+        .tbl-wrap { overflow-x:auto; }
+        table.m3-table { width:100%; border-collapse:collapse; background:#fff; border:2px solid var(--border-ui); border-radius:8px; overflow:hidden; font-size:1.12rem; }
+        .m3-table th { background:#0b3c41; color:#fff; text-align:left; padding:0.8rem 1rem; font-weight:800; }
+        .m3-table td { padding:0.8rem 1rem; border-top:1.5px solid #cadfe2; vertical-align:top; font-weight:600; line-height:1.7; }
+        .m3-table td:first-child { font-weight:800; color:#0b3c41; width:22%; }
+        .summary-list { list-style:none; counter-reset:sm; display:flex; flex-direction:column; gap:0.7rem; }
+        .summary-list li { counter-increment:sm; background:#fff; border:2px solid var(--border-ui); border-radius:10px; padding:0.9rem 1.2rem 0.9rem 3.6rem; position:relative; font-size:1.15rem; font-weight:600; line-height:1.7; }
+        .summary-list li::before { content:counter(sm, bengali); position:absolute; left:1rem; top:0.8rem; width:2rem; height:2rem; border-radius:50%; background:#18c9dd; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1rem; }
+        .qa-item { background:#fff; border:2px solid var(--border-ui); border-radius:10px; padding:1rem 1.3rem; }
+        .qa-item + .qa-item { margin-top:0.8rem; }
+        .qa-q { font-size:1.18rem; font-weight:800; color:var(--primary-blue); display:flex; gap:0.7rem; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; }
+        .qa-toggle { background:#18c9dd; color:#fff; border:none; border-radius:8px; padding:0.4rem 0.9rem; font-family:inherit; font-size:0.98rem; font-weight:700; cursor:pointer; }
+        .qa-a { display:none; margin-top:0.7rem; padding:0.8rem 1rem; background:#f0fdf4; border:2px solid #86efac; border-radius:8px; font-size:1.1rem; font-weight:600; line-height:1.75; }
+        .qa-item.open .qa-a { display:block; }
+        .tf-item { background:#fff; border:2px solid var(--border-ui); border-radius:10px; padding:1rem 1.3rem; }
+        .tf-item + .tf-item { margin-top:0.8rem; }
+        .tf-q { font-size:1.18rem; font-weight:700; margin-bottom:0.6rem; }
+        .tf-btns { display:flex; gap:0.6rem; flex-wrap:wrap; }
+        .tf-btn { font-family:inherit; font-size:1.05rem; font-weight:800; padding:0.45rem 1.4rem; border-radius:8px; border:2px solid var(--border-ui); background:#fff; cursor:pointer; }
+        .tf-btn:hover { background:#f1f8f9; }
+        .tf-fb { display:none; margin-top:0.7rem; padding:0.7rem 1rem; border-radius:8px; font-size:1.08rem; font-weight:600; line-height:1.7; }
+        .tf-item.right .tf-fb { display:block; background:#f0fdf4; border:2px solid #86efac; color:#14532d; }
+        .tf-item.wrong .tf-fb { display:block; background:#fef2f2; border:2px solid #fca5a5; color:#7f1d1d; }
+        .tf-score { margin-top:0.9rem; font-size:1.2rem; font-weight:800; color:#0b3c41; }
+        .q-heading { font-size:1.45rem; font-weight:800; color:var(--primary-blue); margin:0.4rem 0 0.8rem; }
+        .activity-box { background:#effdff; border:2px solid #91f4ff; border-left:8px solid #18c9dd; border-radius:var(--radius-box); padding:1.3rem 1.8rem; font-size:1.18rem; font-weight:600; line-height:1.8; }
+        .activity-box textarea { width:100%; margin-top:0.8rem; min-height:110px; padding:0.8rem 1rem; font-family:inherit; font-size:1.05rem; border:2px solid var(--border-ui); border-radius:8px; }
+        @counter-style bengali { system: numeric; symbols: "০" "১" "২" "৩" "৪" "৫" "৬" "৭" "৮" "৯"; }
+
+        /* হেডার/বাটন সারি */
+        .banner-top-row, .subhead-container, .chk-header-bar { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 1rem; }
+        .back-home { display:inline-flex; align-items:center; gap:0.4rem; align-self:flex-start; background:#ffffff; color:#06393e; text-decoration:none; font-weight:800; font-size:1.05rem; padding:0.45rem 1.1rem; border-radius:999px; border:2px solid #ffffff; }
+        .back-home:hover { background:#fde68a; border-color:#fde68a; }
+        .nav-btn.nav-home { background:#06393e; color:#ffffff; border-color:#06393e; }
+        .nav-btn.nav-home:hover { background:#18c9dd; border-color:#18c9dd; }
+    
+        /* ===== Responsive: মোবাইল, ট্যাবলেট, ল্যাপটপ, ডেস্কটপ ===== */
+        html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+        body { overflow-x: hidden; overflow-wrap: anywhere; word-break: normal; }
+        img, video, iframe, table { max-width: 100%; }
+        .container { width: 100%; }
+        .content-card-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+        .cat-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+        .flow-grid.grid-auto { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+        .lo-box ul { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+        .trainer-hub-controls input { min-width: 0; }
+        .tbl-wrap { -webkit-overflow-scrolling: touch; }
+        .btn-ui, .nav-btn, .tf-btn, .qa-toggle, .back-home { touch-action: manipulation; }
+        .video-box-wrap { aspect-ratio: 16 / 9; }
+
+        @media (min-width: 1600px) {
+            body { font-size: 22px; }
+            .container, main.container, .header-content { max-width: 1400px; }
+        }
+
+        @media (max-width: 1024px) {
+            body { font-size: 19px; }
+            .main-title { font-size: 2.1rem; }
+            .container { padding: 2rem 1.2rem 2.5rem; gap: 2.8rem; }
+            .unit-banner { padding: 1.6rem 1.6rem; }
+            .header-bn { font-size: 1.8rem; }
+            .flow-grid:not(.grid-auto) { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            body { font-size: 18px; padding-bottom: 130px; }
+            .site-header { padding: 1.5rem 1rem 1.3rem; }
+            .main-title { font-size: 1.7rem; }
+            .sub-title { font-size: 1.05rem; }
+            .badge-pill { font-size: 0.85rem; padding: 0.3rem 0.8rem; }
+            .container { padding: 1.4rem 0.9rem 2rem; gap: 2.2rem; }
+            /* স্টিকি নেভিগেশন: এক সারিতে সোয়াইপ করা যায় */
+            .hub-nav { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 0.6rem; gap: 0.5rem; scrollbar-width: thin; }
+            .nav-btn { flex: 0 0 auto; white-space: nowrap; font-size: 1rem; padding: 0.5rem 0.9rem; }
+            .trainer-hub-panel { padding: 1rem 1rem; border-left-width: 6px; }
+            .trainer-hub-title { font-size: 1.1rem; }
+            .trainer-hub-controls { flex-direction: column; align-items: stretch; }
+            .trainer-hub-controls select, .trainer-hub-controls input, .trainer-hub-controls button { width: 100%; font-size: 1rem; }
+            .unit-banner { padding: 1.2rem 1.1rem; border-left-width: 6px; gap: 1rem; }
+            .header-bn { font-size: 1.5rem !important; }
+            .header-en { font-size: 1.05rem !important; }
+            .unit-intro-p { font-size: 1.05rem; }
+            .banner-buttons, .sub-buttons { width: 100%; }
+            .banner-buttons .btn-ui, .sub-buttons .btn-ui { flex: 1 1 calc(50% - 0.6rem); justify-content: center; text-align: center; font-size: 0.98rem; padding: 0.6rem 0.7rem; }
+            .subhead-bn { font-size: 1.25rem; }
+            .flow-grid:not(.grid-auto) { grid-template-columns: 1fr 1fr; }
+            .flow-card { padding: 1.2rem 1rem; }
+            .flow-card h4 { font-size: 1.15rem; }
+            .flow-card p, .cat-box span, .operation-card p { font-size: 1.02rem; }
+            .operation-card { padding: 1.1rem; }
+            .lo-box { padding: 1.2rem 1.1rem; border-left-width: 6px; }
+            .lo-box h3 { font-size: 1.3rem; }
+            .lo-box li { font-size: 1.02rem; }
+            .note-box, .warn-box, .activity-box, .flow-summary-box, .chk-sub-guide { font-size: 1.05rem; padding: 1rem 1.1rem; border-left-width: 6px; }
+            .chk-header-bar > div:last-child { width: 100%; }
+            .chk-item { padding: 0.9rem 1rem; }
+            .chk-item-content strong { font-size: 1.05rem; }
+            .chk-item-content span { font-size: 1rem; }
+            #chkStatus { font-size: 1.1rem !important; }
+            table.m3-table { font-size: 1rem; }
+            .m3-table th, .m3-table td { padding: 0.65rem 0.7rem; }
+            .m3-table td:first-child { width: 34%; }
+            .qa-q { font-size: 1.05rem; }
+            .qa-a, .tf-fb { font-size: 1rem; }
+            .tf-q { font-size: 1.05rem; }
+            .q-heading { font-size: 1.25rem; }
+            .summary-list li { font-size: 1.02rem; padding: 0.8rem 1rem 0.8rem 3.2rem; }
+            /* অডিও প্লেয়ার বার */
+            .bottom-audio-bar { padding: 0.6rem 0.8rem; flex-direction: column; align-items: stretch; gap: 0.4rem; }
+            .bottom-audio-bar .player-info { font-size: 0.95rem; }
+            .bottom-audio-bar .player-controls, .bottom-audio-bar audio { width: 100%; }
+            .bottom-audio-bar > div:last-child { display: flex; justify-content: space-between; align-items: center; }
+            /* পপ-আপ প্রায় ফুল স্ক্রিন */
+            .modal-overlay { padding: 0.5rem; }
+            .modal-card { max-height: 94vh; max-height: 94dvh; }
+            .modal-header { padding: 0.8rem 1rem; }
+            .modal-header h3 { font-size: 1.15rem; padding-right: 0.5rem; }
+            .modal-body { padding: 1rem !important; font-size: 1.05rem; }
+            .modal-body h4 { font-size: 1.2rem; }
+            .site-footer { font-size: 1rem; padding: 1.5rem 1rem; }
+        }
+
+        @media (max-width: 480px) {
+            body { font-size: 17px; }
+            .main-title { font-size: 1.45rem; }
+            .flow-grid:not(.grid-auto) { grid-template-columns: 1fr; }
+            .banner-buttons .btn-ui, .sub-buttons .btn-ui { flex: 1 1 100%; }
+            .content-card-grid { grid-template-columns: 1fr; }
+            .card-icon { width: 44px; height: 44px; font-size: 1.5rem; }
+            .back-home { font-size: 0.95rem; padding: 0.4rem 0.9rem; }
+            .tf-btns { width: 100%; }
+            .tf-btn { flex: 1 1 0; }
+            .qa-q { flex-direction: column; }
+            .qa-toggle { width: 100%; }
+            .flow-step-num { font-size: 2rem; }
+        }
+
+        @media (hover: none) {
+            .btn-ui:hover, .nav-btn:hover { transform: none; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            * { transition: none !important; scroll-behavior: auto !important; }
+        }
+
+</style>
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#0a3d42">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ডিজিটাল স্কিল">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@700;800&display=swap" rel="stylesheet">
+<style>.d1{font-family:"Noto Sans Bengali","Hind Siliguri",sans-serif;font-weight:800;font-size:1.15em;line-height:1;display:inline-block}</style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-content">
+            <a href="../index.html" class="back-home">🏠 সূচিপত্র</a>
+            <div class="badge-row">
+                <span class="badge-pill">DDU-GKY · RAS/Q0101</span>
+                <span class="badge-pill">IT / Digital Skills</span>
+                <span class="badge-pill">সময়: দিন ৫০ | ২ ঘণ্টা</span>
+                <span class="badge-pill status">অফিসিয়াল কারিকুলাম</span>
+            </div>
+            <h1 class="main-title">মডিউল <span class="d1">১</span>৪: টাইপিং স্পিড টেস্ট ও অনুশীলন</h1>
+            <p class="sub-title">Typing speed test and practice</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <nav class="hub-nav">
+            <a href="../index.html" class="nav-btn nav-home">🏠 সূচিপত্র</a>
+            <a href="#unit-uD14_1" class="nav-btn">💻 ইউনিট <span class="d1">১</span>৪.<span class="d1">১</span></a>
+            <a href="#unit-uD14_2" class="nav-btn">⌨️ ইউনিট <span class="d1">১</span>৪.২</a>
+            <a href="#unit-uD14_3" class="nav-btn">📝 ইউনিট <span class="d1">১</span>৪.৩</a>
+            <a href="#unit-uD14_4" class="nav-btn">📊 ইউনিট <span class="d1">১</span>৪.৪</a>
+            <a href="#unit-uD14_5" class="nav-btn">🌐 ইউনিট <span class="d1">১</span>৪.৫</a>
+            <a href="#unit-uD14_6" class="nav-btn">📧 ইউনিট <span class="d1">১</span>৪.৬</a>
+            <a href="#unit-uD14_7" class="nav-btn">🔒 ইউনিট <span class="d1">১</span>৪.৭</a>
+            <a href="#cyp" class="nav-btn">📝 অগ্রগতি যাচাই</a>
+            <a href="#terms" class="nav-btn">📚 মূল শব্দাবলি</a>
+        </nav>
+
+        <section class="lo-box">
+            <h3>এই অধ্যায়ে আপনি যা শিখবেন</h3>
+            <div class="lo-en">What You Will Learn in This Chapter</div>
+            <div style="margin:0.2rem 0 1rem;"><button type="button" class="btn-ui btn-audio" onclick="playAudioTrack('intro', 'এই অধ্যায়ে আপনি যা শিখবেন')">🎧 অডিও শুনুন</button></div>
+            <p style="font-size:1.15rem;font-weight:500;margin-bottom:0.8rem;">টাইপিং দিয়ে দলিল তৈরি, পণ্যের তথ্য লেখা ও রেকর্ড রাখা হয়। এই মডিউলে আপনি সঠিক ভঙ্গি, কিবোর্ডের পরিচয় এবং নির্ভুলতা বাড়িয়ে সময় ধরে টাইপিং টেস্ট দেওয়া অনুশীলন করবেন।</p>
+            <p style="font-size:1.15rem;font-weight:500;margin-bottom:1rem;">এটি দিন ৫০-এর ২ ঘণ্টার সেশন। প্রশিক্ষক আগে দেখিয়ে দেবেন, তারপর আপনি নিজে অনুশীলন করবেন।</p>
+            <p style="font-size:1.15rem;font-weight:800;margin-bottom:0.6rem;">এই অধ্যায় শেষে আপনি যা করতে পারবেন:</p>
+            <ul><li>সঠিক ভঙ্গিতে বসে এবং আঙুল ঠিক জায়গায় রেখে টাইপ করতে পারবেন।</li><li>টাইপিংয়ের নির্ভুলতা ও গতি বাড়াতে পারবেন।</li><li>সময় ধরে একটি টাইপিং অনুশীলন সম্পন্ন করতে পারবেন।</li></ul>
+        </section>
+
+        <!-- Central Trainer Video Manager Panel -->
+        <section class="trainer-hub-panel" aria-label="ট্রেইনার ভিডিও ম্যানেজার">
+            <div class="trainer-hub-top">
+                <div class="trainer-hub-title">🎥 সেন্ট্রাল ট্রেইনার ভিডিও ম্যানেজার (এক জায়গা থেকে লিংক সেভ করুন)</div>
+                <span id="trainerHubStatus" class="trainer-hub-badge">০ / ৭ সেকশনে কাস্টম লিংক সেভড</span>
+            </div>
+            <div class="trainer-hub-controls">
+                <select id="hubUnitSelect" onchange="onHubUnitChange()">
+                    <option value="uD14_1">ইউনিট <span class="d1">১</span>৪.<span class="d1">১</span>: টাইপিং কেন গুরুত্বপূর্ণ</option>
+                    <option value="uD14_2">ইউনিট <span class="d1">১</span>৪.২: কিবোর্ডের বিন্যাস</option>
+                    <option value="uD14_3">ইউনিট <span class="d1">১</span>৪.৩: বসার ভঙ্গি ও হাতের অবস্থান</option>
+                    <option value="uD14_4">ইউনিট <span class="d1">১</span>৪.৪: গতির আগে নির্ভুলতা</option>
+                    <option value="uD14_5">ইউনিট <span class="d1">১</span>৪.৫: অনুশীলন ও সময় ধরে টেস্ট</option>
+                    <option value="uD14_6">ইউনিট <span class="d1">১</span>৪.৬: প্রশিক্ষক-নির্দেশিত কার্যক্রম ও মূল্যায়ন</option>
+                    <option value="uD14_7">ইউনিট <span class="d1">১</span>৪.৭: সামগ্রিক মূল্যায়ন পরিকল্পনা ও প্রশিক্ষকের নির্দেশিকা</option>
+                </select>
+                <input type="text" id="hubVideoUrlInput" placeholder="YouTube বা Google Drive ভিডিও লিংক এখানে পেস্ট করুন...">
+                <button type="button" class="btn-save-vid" onclick="saveHubVideo()">💾 সেভ করুন</button>
+                <button type="button" class="btn-preview-vid" onclick="previewHubVideo()">▶️ প্লে করে দেখুন</button>
+                <button type="button" class="btn-reset-vid" onclick="resetHubVideo()">↺ লিংক মুছুন</button>
+            </div>
+        </section>
+
+        <!-- Unit ১৪.১ -->
+        <section id="unit-uD14_1" class="unit-section">
+            <div class="unit-banner ">
+                <div class="banner-top-row">
+                    <div class="section-header-block">
+                        <div class="header-bn">ইউনিট <span class="d1">১</span>৪.<span class="d1">১</span>: টাইপিং কেন গুরুত্বপূর্ণ</div>
+                        <div class="header-en">Why typing matters</div>
+                    </div>
+                    <div class="banner-buttons">
+                        <button type="button" class="btn-ui btn-textbook" onclick="openDetail('uD14_1')">📖 মূল বিস্তারিত পাঠ পড়ুন</button>
+                        <button type="button" class="btn-ui btn-audio" onclick="playAudioTrack('uD14_1', 'ইউনিট ১৪.১: টাইপিং কেন গুরুত্বপূর্ণ')">🎧 অডিও শুনুন</button>
+                        <button type="button" class="btn-ui btn-video" onclick="openVideo('', 'ইউনিট ১৪.১: টাইপিং কেন গুরুত্বপূর্ণ', 'uD14_1')">🎬 ভিডিও দেখুন</button>
+                    </div>
+                </div>
+                <p class="unit-intro-p">টাইপিংয়ে নির্ভুলতা অপরিহার্য।</p>
+            </div>
+            <div class="note-box">টাইপিং ব্যবহার হয় দলিল তৈরি, পণ্যের তথ্য লেখা, রেকর্ড রাখা ও ডিজিটাল যোগাযোগে। নির্ভুলতা অপরিহার্য, কারণ ভুল পণ্য-কোড, পরিমাণ বা ক্রেতার তথ্য কর্মস্থলে সমস্যা তৈরি করতে পারে।</div>
+        </section>
+
+        <!-- Unit ১৪.২ -->
+        <section id="unit-uD14_2" class="unit-section">
+            <div class="unit-banner u2">
+                <div class="banner-top-row">
+                    <div class="section-header-block">
+                        <div class="header-bn">ইউনিট <span class="d1">১</span>৪.২: কিবোর্ডের বিন্যাস</div>
+                        <div class="header-en">Keyboard layout</div>
+                    </div>
+                    <div class="banner-buttons">
+                        <button type="button" class="btn-ui btn-textbook" onclick="openDetail('uD14_2')">📖 মূল বিস্তারিত পাঠ পড়ুন</button>
+                        <button type="button" class="btn-ui btn-audio" onclick="playAudioTrack('uD14_2', 'ইউনিট ১৪.২: কিবোর্ডের বিন্যাস')">🎧 অডিও শুনুন</button>
+                        <button type="button" class="btn-ui btn-video" onclick="openVideo('', 'ইউনিট ১৪.২: কিবোর্ডের বিন্যাস', 'uD14_2')">🎬 ভিডিও দেখুন</button>
+                    </div>
+                </div>
+                <p class="unit-intro-p">কিবোর্ডে অক্ষর, সংখ্যা, যতিচিহ্ন, ফাংশন ও বিশেষ কী থাকে।</p>
+            </div>
+            <div class="note-box">কিবোর্ডে অক্ষর, সংখ্যা ও যতিচিহ্নের কী, ফাংশন কী এবং Enter, Shift, Tab, Backspace, Delete ও Space-এর মতো বিশেষ কী থাকে। বিভিন্ন ডিভাইসে বিন্যাস সামান্য আলাদা হতে পারে।</div>
+        </section>
+
+        <!-- Unit ১৪.৩ -->
+        <section id="unit-uD14_3" class="unit-section">
+            <div class="unit-banner u3">
+                <div class="banner-top-row">
+                    <div class="section-header-block">
+                        <div class="header-bn">ইউনিট <span class="d1">১</span>৪.৩: বসার ভঙ্গি ও হাতের অবস্থান</div>
+                        <div class="header-en">Posture and hand position</div>
+                    </div>
+                    <div class="banner-buttons">
+                        <button type="button" class="btn-ui btn-textbook" onclick="openDetail('uD14_3')">📖 মূল বিস্তারিত পাঠ পড়ুন</button>
+                        <button type="button" class="btn-ui btn-audio" onclick="playAudioTrack('uD14_3', 'ইউনিট ১৪.৩: বসার ভঙ্গি ও হাতের অবস্থান')">🎧 অডিও শুনুন</button>
+                        <button type="button" class="btn-ui btn-video" onclick="openVideo('', 'ইউনিট ১৪.৩: বসার ভঙ্গি ও হাতের অবস্থান', 'uD14_3')">🎬 ভিডিও দেখুন</button>
+                    </div>
+                </div>
+                <p class="unit-intro-p">আরামে বসুন, কবজি সোজা রাখুন এবং আঙুল হোম-রো কী-তে রাখুন।</p>
+            </div>
+            <div class="note-box">আরামে বসুন; পিঠ ঠেকিয়ে রাখুন এবং কাঁধ শিথিল রাখুন। কবজি সোজা রাখুন এবং আঙুল হালকাভাবে হোম-রো কী-র ওপর রাখুন। অকারণে জোরে কী চাপবেন না এবং মাঝে মাঝে ছোট বিরতি নিন।</div>
+        </section>
+
+        <!-- Unit ১৪.৪ -->
+        <section id="unit-uD14_4" class="unit-section">
+            <div class="unit-banner ">
+                <div class="banner-top-row">
+                    <div class="section-header-block">
+                        <div class="header-bn">ইউনিট <span class="d1">১</span>৪.৪: গতির আগে নির্ভুলতা</div>
+                        <div class="header-en">Accuracy before speed</div>
+                    </div>
+                    <div class="banner-buttons">
+                        <button type="button" class="btn-ui btn-textbook" onclick="openDetail('uD14_4')">📖 মূল বিস্তারিত পাঠ পড়ুন</button>
+                        <button type="button" class="btn-ui btn-audio" onclick="playAudioTrack('uD14_4', 'ইউনিট ১৪.৪: গতির আগে নির্ভুলতা')">🎧 অডিও শুনুন</button>
+                        <button type="button" class="btn-ui btn-video" onclick="openVideo('', 'ইউনিট ১৪.৪: গতির আগে নির্ভুলতা', 'uD14_4')">🎬 ভিডিও দেখুন</button>
+                    </div>
+                </div>
+                <p class="unit-intro-p">শুরুতে কী খুঁজে নিন এবং নির্ভুলভাবে শব্দ টাইপ করুন।</p>
+            </div>
+            <div class="note-box">যারা নতুন, তারা আগে কী-গুলো খুঁজে নিন এবং নির্ভুলভাবে শব্দ টাইপ করুন। অনুশীলনে কী-গুলোর সাথে পরিচয় বাড়ে এবং কিবোর্ডের দিকে তাকানোর দরকার কমে। গতি মাপা হতে পারে প্রতি মিনিটে শব্দ (words per minute) হিসেবে, তবে পরীক্ষার পদ্ধতি বুঝে নিতে হবে।</div>
+        </section>
+
+        <!-- Unit ১৪.৫ -->
+        <section id="unit-uD14_5" class="unit-section">
+            <div class="unit-banner u2">
+                <div class="banner-top-row">
+                    <div class="section-header-block">
+                        <div class="header-bn">ইউনিট <span class="d1">১</span>৪.৫: অনুশীলন ও সময় ধরে টেস্ট</div>
+                        <div class="header-en">Practice and timed test</div>
+                    </div>
+                    <div class="banner-buttons">
+                        <button type="button" class="btn-ui btn-textbook" onclick="openDetail('uD14_5')">📖 মূল বিস্তারিত পাঠ পড়ুন</button>
+                        <button type="button" class="btn-ui btn-audio" onclick="playAudioTrack('uD14_5', 'ইউনিট ১৪.৫: অনুশীলন ও সময় ধরে টেস্ট')">🎧 অডিও শুনুন</button>
+                        <button type="button" class="btn-ui btn-video" onclick="openVideo('', 'ইউনিট ১৪.৫: অনুশীলন ও সময় ধরে টেস্ট', 'uD14_5')">🎬 ভিডিও দেখুন</button>
+                    </div>
+                </div>
+                <p class="unit-intro-p">অক্ষর থেকে শব্দ, বাক্য ও কাজের অনুচ্ছেদে এগোন।</p>
+            </div>
+            <div class="note-box">অক্ষর থেকে শব্দ, বাক্য এবং কাজের ছোট অনুচ্ছেদে এগিয়ে যান। অনুশীলনে পণ্যের নাম, তারিখ ও পরিমাণ রাখুন। সময় ধরে টেস্টের সময় স্থির গতিতে কাজ করুন এবং পরে গতি ও নির্ভুলতা দুটোই দেখুন। লক্ষ্য হলো উন্নতি মাপা, শিক্ষার্থীদের নিরুৎসাহিত করা নয়।</div>
+        </section>
+
+        <!-- Unit ১৪.৬ -->
+        <section id="unit-uD14_6" class="unit-section">
+            <div class="unit-banner u3">
+                <div class="banner-top-row">
+                    <div class="section-header-block">
+                        <div class="header-bn">ইউনিট <span class="d1">১</span>৪.৬: প্রশিক্ষক-নির্দেশিত কার্যক্রম ও মূল্যায়ন</div>
+                        <div class="header-en">Trainer-led Activities and Assessment</div>
+                    </div>
+                    <div class="banner-buttons">
+                        <button type="button" class="btn-ui btn-textbook" onclick="openDetail('uD14_6')">📖 মূল বিস্তারিত পাঠ পড়ুন</button>
+                        <button type="button" class="btn-ui btn-audio" onclick="playAudioTrack('uD14_6', 'ইউনিট ১৪.৬: প্রশিক্ষক-নির্দেশিত কার্যক্রম ও মূল্যায়ন')">🎧 অডিও শুনুন</button>
+                        <button type="button" class="btn-ui btn-video" onclick="openVideo('', 'ইউনিট ১৪.৬: প্রশিক্ষক-নির্দেশিত কার্যক্রম ও মূল্যায়ন', 'uD14_6')">🎬 ভিডিও দেখুন</button>
+                    </div>
+                </div>
+                <p class="unit-intro-p">দুই ঘণ্টার (<span class="d1">১</span>২০ মিনিট) এই সেশন কীভাবে ভাগ করা আছে, কী মূল্যায়ন হবে এবং কী ফলাফল জমা দিতে হবে তা এখানে দেখুন।</p>
+            </div>
+            <div class="q-heading" style="margin:0.4rem 0 0;">সময়-ভাগ</div>
+            <div class="tbl-wrap"><table class="m3-table"><thead><tr><th>সময়</th><th>প্রশিক্ষক / শিক্ষার্থীর কার্যক্রম</th></tr></thead><tbody><tr><td><span class="d1">১</span>০ মিনিট</td><td>টাইপিংয়ের গুরুত্ব ব্যাখ্যা এবং কিবোর্ডের বিন্যাস পরিচয়।</td></tr><tr><td><span class="d1">১</span>৫ মিনিট</td><td>বসার ভঙ্গি, হোম-রো কী-তে আঙুল রাখা এবং সাধারণ কী দেখানো।</td></tr><tr><td>২০ মিনিট</td><td>নির্ভুলতাকে অগ্রাধিকার দিয়ে অক্ষর, শব্দ ও ছোট বাক্যাংশ টাইপ অনুশীলন।</td></tr><tr><td>২০ মিনিট</td><td>পণ্যের নাম, পরিমাণ ও তারিখসহ একটি রিটেল-সংক্রান্ত অনুচ্ছেদ টাইপ করা।</td></tr><tr><td><span class="d1">১</span>০ মিনিট</td><td>টেস্টের পদ্ধতি, সময়সীমা ও নম্বর দেওয়ার নিয়ম ব্যাখ্যা।</td></tr><tr><td>২০ মিনিট</td><td>সবার জন্য একই শর্তে সময় ধরে টাইপিং টেস্ট নেওয়া।</td></tr><tr><td><span class="d1">১</span>৫ মিনিট</td><td>ফলাফল পর্যালোচনা, ভুল চিহ্নিত করা এবং একটি ছোট অনুচ্ছেদ আবার অনুশীলন।</td></tr><tr><td><span class="d1">১</span>০ মিনিট</td><td>অগ্রগতি লিখে রাখা এবং আরও অনুশীলনের পরামর্শ দেওয়া।</td></tr></tbody></table></div>
+            <div class="note-box"><strong>মূল্যায়ন ও প্রত্যাশিত শিক্ষার্থী-ফলাফল</strong><ul><li>একটি টাইপিং টেস্ট রেকর্ড, যাতে সময়, গতির মাপ, নির্ভুলতা ও সাধারণ ভুলগুলো লেখা আছে।</li></ul></div>
+            <div class="flow-summary-box"><strong>প্রশিক্ষকের প্রয়োজনীয় উপকরণ:</strong><ul><li>কিবোর্ডসহ কম্পিউটার, ওয়ার্ড প্রসেসর বা টাইপিং সফটওয়্যার, অনুশীলনের অনুচ্ছেদ ও স্কোর শিট।</li></ul></div>
+        </section>
+
+        <!-- Unit ১৪.৭ -->
+        <section id="unit-uD14_7" class="unit-section">
+            <div class="unit-banner ">
+                <div class="banner-top-row">
+                    <div class="section-header-block">
+                        <div class="header-bn">ইউনিট <span class="d1">১</span>৪.৭: সামগ্রিক মূল্যায়ন পরিকল্পনা ও প্রশিক্ষকের নির্দেশিকা</div>
+                        <div class="header-en">Consolidated Assessment Plan and Trainer Guidance</div>
+                    </div>
+                    <div class="banner-buttons">
+                        <button type="button" class="btn-ui btn-textbook" onclick="openDetail('uD14_7')">📖 মূল বিস্তারিত পাঠ পড়ুন</button>
+                        <button type="button" class="btn-ui btn-audio" onclick="playAudioTrack('uD14_7', 'ইউনিট ১৪.৭: সামগ্রিক মূল্যায়ন পরিকল্পনা ও প্রশিক্ষকের নির্দেশিকা')">🎧 অডিও শুনুন</button>
+                        <button type="button" class="btn-ui btn-video" onclick="openVideo('', 'ইউনিট ১৪.৭: সামগ্রিক মূল্যায়ন পরিকল্পনা ও প্রশিক্ষকের নির্দেশিকা', 'uD14_7')">🎬 ভিডিও দেখুন</button>
+                    </div>
+                </div>
+                <p class="unit-intro-p"><span class="d1">১</span>৪টি মডিউলের মূল্যায়ন-প্রমাণ একনজরে দেখুন এবং জানুন প্রশিক্ষক কীভাবে সেশন পরিচালনা করবেন ও কী কী সতর্কতা মানবেন।</p>
+            </div>
+            <div class="tbl-wrap"><table class="m3-table"><thead><tr><th>দক্ষতার ক্ষেত্র</th><th>যে প্রমাণ দেখা হবে</th></tr></thead><tbody><tr><td>কম্পিউটারের মৌলিক বিষয়</td><td>লেবেল করা ডায়াগ্রাম এবং হার্ডওয়্যার, সফটওয়্যার, ইনপুট ও আউটপুট ডিভাইসের সঠিক শনাক্তকরণ।</td></tr><tr><td>MS Word</td><td>ফরম্যাট করা নোটিশ, টেবিল ও বায়োডাটা সঠিকভাবে সংরক্ষিত; প্রিন্ট সেটিং বোঝা।</td></tr><tr><td>MS Excel</td><td>নির্ভুল ডেটা এন্ট্রি, সর্টিং, ফিল্টারিং, সহজ ফর্মুলা ও চার্ট ব্যাখ্যা।</td></tr><tr><td>ইন্টারনেট ও ইমেল</td><td>সার্চ ওয়ার্কশিট এবং নিরাপদ অ্যাটাচমেন্টসহ সঠিক কাঠামোর ইমেল।</td></tr><tr><td>ডিজিটাল পেমেন্ট ও সাইবার নিরাপত্তা</td><td>পেমেন্ট ও ফিশিং পরিস্থিতিতে সঠিক সাড়া; নিরাপত্তা চেকলিস্ট।</td></tr><tr><td>সরকারি সেবা ও জব পোর্টাল</td><td>সেবা-ম্যাপিং ওয়ার্কশিট, নমুনা প্রোফাইল ও ভ্যাকেন্সি বিশ্লেষণ চেকলিস্ট।</td></tr><tr><td>বারকোড স্ক্যানার</td><td>সঠিক স্ক্যানিং পদ্ধতি এবং নকল (ডামি) পণ্যের স্ক্যান লগ।</td></tr><tr><td>মোবাইল অ্যাপ</td><td>নমুনা ব্যবসায়িক বার্তা, স্প্রেডশিট এন্ট্রি ও পূরণ করা ফর্ম।</td></tr><tr><td>টাইপিং</td><td>সময়, গতি-পরিমাপ, নির্ভুলতা ও সাধারণ ভুলসহ টাইপিং টেস্টের রেকর্ড।</td></tr></tbody></table></div>
+            <div class="q-heading" style="margin:0.4rem 0 0;">প্রশিক্ষকের নির্দেশিকা ও সতর্কতা</div>
+            <div class="note-box"><strong>প্রশিক্ষকের জন্য</strong><ul><li>প্রতিটি কাজ শিক্ষার্থীদের অনুশীলনের আগে নিজে দেখিয়ে দিন। ডিভাইস বা ইন্টারনেট কম থাকলে শিক্ষার্থীরা জোড়ায় কাজ করতে পারে অথবা ছাপা স্ক্রিনশট, নকল ফর্ম ও নমুনা ডেটাসেট ব্যবহার করতে পারে। প্রত্যেক শিক্ষার্থী যেন ডিভাইস চালানোর সুযোগ পায় ও প্রত্যাশিত ফলাফল জমা দেয়, তা নিশ্চিত করুন।</li><li>ব্যাংকিং, ডিজিটাল পেমেন্ট, পরিচয়-সেবা, জব পোর্টাল ও ক্রেতার রেকর্ড নিয়ে অনুশীলনে কাল্পনিক তথ্য ব্যবহার করুন। শিক্ষার্থীদের আধার নম্বর, ব্যাংকের তথ্য, UPI PIN, পাসওয়ার্ড, OTP বা অন্য কোনো গোপন তথ্য বলতে বলবেন না। ক্লাসের অনুশীলনে কোনো আসল আর্থিক লেনদেন করাবেন না।</li><li>সরকারি সেবা ও অনলাইন পোর্টালের ক্ষেত্রে শুধু অফিসিয়াল ওয়েবসাইট বা অ্যাপ দেখান। পোর্টালের সুবিধা, নিবন্ধনের ধাপ, যোগ্যতার শর্ত ও সেবার উপলব্ধতা বদলাতে পারে; ক্লাসের আগে প্রাসঙ্গিক অফিসিয়াল উৎস থেকে চলতি নির্দেশনা যাচাই করে নিন। কর্মস্থলের অ্যাপ্লিকেশনে নিয়োগকর্তার ডেটা-সুরক্ষা ও ডিভাইস-ব্যবহার নীতি মানুন।</li><li>প্রতিটি দুই ঘণ্টার পরিকল্পনায় ব্যাখ্যা, প্রদর্শন, শিক্ষার্থীর অনুশীলন, মতামত ও মূল্যায়ন আছে। প্রস্তাবিত সময় মডিউলপ্রতি মোট <span class="d1">১</span>২০ মিনিট। নির্ধারিত শেখার ফলাফল না কমিয়ে প্রত্যাশিত ফলাফলের ভিত্তিতে অতিরিক্ত অনুশীলন দেওয়া যেতে পারে।</li></ul></div>
+            <div class="note-box"><strong>সূত্র:</strong> <span class="d1">১</span>৪টি বিষয়ের শিরোনাম, দিন-নম্বর, দুই ঘণ্টা করে বরাদ্দ এবং মোড কোড পিরিয়ড ৩-এর IT / Digital Skills সময়সূচি অনুযায়ী। ব্যাখ্যামূলক পাঠ, উদাহরণ, কার্যক্রমের সময় ও মূল্যায়ন-প্রস্তাব নির্ধারিত ২৮ ঘণ্টা সমর্থনের জন্য প্রস্তুত শিক্ষামূলক সম্প্রসারণ।</div>
+        </section>
+
+        <section id="summary" class="unit-section" style="display:flex;flex-direction:column;gap:1.4rem;">
+            <div class="unit-banner u2">
+                <div class="section-header-block"><div class="header-bn">সারসংক্ষেপ</div><div class="header-en">Summary</div></div>
+                <ol class="summary-list"><li>টাইপিং দিয়ে দলিল তৈরি, পণ্যের তথ্য লেখা, রেকর্ড রাখা ও ডিজিটাল যোগাযোগ করা হয়; ভুল কোড বা পরিমাণ কাজে সমস্যা করে।</li><li>কিবোর্ডে অক্ষর, সংখ্যা, যতিচিহ্ন, ফাংশন কী এবং Enter, Shift, Tab, Backspace, Delete ও Space-এর মতো বিশেষ কী থাকে।</li><li>আরামে বসুন, কবজি সোজা রাখুন, আঙুল হালকাভাবে হোম-রো কী-তে রাখুন এবং মাঝে মাঝে বিরতি নিন।</li><li>আগে নির্ভুলতা, তারপর গতি; গতি প্রতি মিনিটে শব্দ হিসেবে মাপা যেতে পারে।</li><li>অক্ষর থেকে শব্দ, বাক্য ও কাজের অনুচ্ছেদে এগোন; সময় ধরে টেস্টে গতি ও নির্ভুলতা দুটোই দেখুন।</li></ol>
+            </div>
+        </section>
+
+        <section id="cyp" class="unit-section" style="display:flex;flex-direction:column;gap:1.4rem;">
+            <div class="unit-banner u3">
+                <div class="section-header-block"><div class="header-bn">আপনার অগ্রগতি যাচাই করুন</div><div class="header-en">Check Your Progress</div></div>
+                <div><div class="q-heading">ক. সংক্ষিপ্ত উত্তরভিত্তিক প্রশ্ন</div><div class="qa-item"><div class="qa-q"><span><span class="d1">১</span>. রিটেলের কাজে টাইপিংয়ে নির্ভুলতা কেন জরুরি?</span><button type="button" class="qa-toggle" onclick="toggleQA(this)">উত্তর দেখুন</button></div><div class="qa-a">ভুল পণ্য-কোড, পরিমাণ বা ক্রেতার তথ্য কর্মস্থলে সমস্যা তৈরি করতে পারে।</div></div><div class="qa-item"><div class="qa-q"><span>২. টাইপ করার সময় কোন ভঙ্গি ও হাতের অবস্থান ঠিক?</span><button type="button" class="qa-toggle" onclick="toggleQA(this)">উত্তর দেখুন</button></div><div class="qa-a">পিঠ ঠেকিয়ে আরামে বসা, কাঁধ শিথিল, কবজি সোজা এবং আঙুল হালকাভাবে হোম-রো কী-র ওপর রাখা।</div></div><div class="qa-item"><div class="qa-q"><span>৩. নতুনদের জন্য গতি না নির্ভুলতা আগে আসে এবং কেন?</span><button type="button" class="qa-toggle" onclick="toggleQA(this)">উত্তর দেখুন</button></div><div class="qa-a">নির্ভুলতা আগে। আগে কী খুঁজে নির্ভুল টাইপ করলে অনুশীলনে পরিচয় বাড়ে এবং কিবোর্ডের দিকে তাকানোর দরকার কমে।</div></div></div>
+                <div><div class="q-heading">খ. সত্য বা মিথ্যা</div><div class="tf-item" data-ans="f" data-fb="ভুল। বিভিন্ন ডিভাইসে বিন্যাস সামান্য আলাদা হতে পারে।"><div class="tf-q"><span class="d1">১</span>. কিবোর্ডের বিন্যাস সব ডিভাইসে হুবহু এক।</div><div class="tf-btns"><button type="button" class="tf-btn" onclick="answerTF(this,true)">✔ সত্য</button><button type="button" class="tf-btn" onclick="answerTF(this,false)">✘ মিথ্যা</button></div><div class="tf-fb"></div></div><div class="tf-item" data-ans="t" data-fb="সত্য। এতে আরামে টাইপ করা যায়।"><div class="tf-q">২. অকারণে জোরে কী চাপা উচিত নয় এবং মাঝে মাঝে ছোট বিরতি নেওয়া উচিত।</div><div class="tf-btns"><button type="button" class="tf-btn" onclick="answerTF(this,true)">✔ সত্য</button><button type="button" class="tf-btn" onclick="answerTF(this,false)">✘ মিথ্যা</button></div><div class="tf-fb"></div></div><div class="tf-item" data-ans="f" data-fb="ভুল। লক্ষ্য হলো উন্নতি মাপা।"><div class="tf-q">৩. সময় ধরে টেস্টের লক্ষ্য শিক্ষার্থীদের নিরুৎসাহিত করা।</div><div class="tf-btns"><button type="button" class="tf-btn" onclick="answerTF(this,true)">✔ সত্য</button><button type="button" class="tf-btn" onclick="answerTF(this,false)">✘ মিথ্যা</button></div><div class="tf-fb"></div></div><div class="tf-score" id="tfScore"></div></div>
+                <div><div class="q-heading">গ. কার্যক্রম (Activity)</div><div class="activity-box">পণ্যের নাম, পরিমাণ ও তারিখসহ একটি ছোট রিটেল-সংক্রান্ত অনুচ্ছেদ নির্ভুলভাবে টাইপ করুন। তারপর সময় ধরে টেস্ট দিয়ে সময়, গতির মাপ, নির্ভুলতা ও সাধারণ ভুলগুলো একটি রেকর্ড শিটে লিখুন।<textarea placeholder="আপনার উত্তর এখানে লিখুন..."></textarea></div></div>
+            </div>
+        </section>
+
+        <section id="terms" class="unit-section" style="display:flex;flex-direction:column;gap:1.4rem;">
+            <div class="unit-banner">
+                <div class="section-header-block"><div class="header-bn">মূল শব্দাবলি</div><div class="header-en">Key Terms</div></div>
+                <div class="cat-grid"><div class="cat-box"><strong>হোম-রো</strong><span>কিবোর্ডের যে সারিতে আঙুল হালকাভাবে রেখে টাইপ শুরু করা হয়।</span></div><div class="cat-box"><strong>নির্ভুলতা</strong><span>ভুল না করে ঠিকঠাক টাইপ করার মান।</span></div><div class="cat-box"><strong>প্রতি মিনিটে শব্দ (WPM)</strong><span>টাইপিংয়ের গতি মাপার একটি পদ্ধতি।</span></div><div class="cat-box"><strong>বিশেষ কী</strong><span>Enter, Shift, Tab, Backspace, Delete ও Space-এর মতো কী।</span></div><div class="cat-box"><strong>সময় ধরে টেস্ট</strong><span>সবার জন্য একই শর্তে নির্দিষ্ট সময়ে নেওয়া টাইপিং পরীক্ষা।</span></div></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Mini Bottom Audio Player -->
+    <div class="bottom-audio-bar" id="bottomAudioBar">
+        <div class="player-info">
+            <span id="playerTrackTitle">🎙️ অডিও চলছে</span>
+            <span id="playerStatusSub" class="player-status-sub">ফাইল লোড হচ্ছে...</span>
+        </div>
+        <div class="player-controls">
+            <audio id="globalAudioPlayer" controls></audio>
+        </div>
+        <div>
+            <label style="background:#1d393c; color:#ffffff; padding:0.4rem 0.8rem; border-radius:6px; cursor:pointer; font-size:0.95rem; border:1px solid #46666a;" title="ম্যানুয়ালি অডিও ফাইল বাছুন">
+                📁 ফাইল লোড
+                <input type="file" accept="audio/*,video/*" style="display:none" onchange="manualLoadAudio(event)">
+            </label>
+            <button type="button" onclick="closeBottomBar()" style="background:none; border:none; color:#cadfe2; font-size:1.4rem; cursor:pointer; margin-left:0.6rem;">&times;</button>
+        </div>
+    </div>
+
+    <!-- Detailed Reading Modal -->
+    <div class="modal-overlay" id="detailModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="modalTitle">বিস্তারিত পাঠ্যসূচি</h3>
+                <button type="button" class="close-btn" onclick="closeModal('detailModal')">&times;</button>
+            </div>
+            <div class="modal-body" id="modalText"></div>
+        </div>
+    </div>
+
+    <!-- Video Modal Player -->
+    <div class="modal-overlay" id="videoModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="videoModalTitle">ট্রেনিং ভিডিও লেকচার</h3>
+                <button type="button" class="close-btn" onclick="closeVideoModal()">&times;</button>
+            </div>
+            <div class="modal-body" style="padding:1.4rem;">
+                <div class="video-box-wrap">
+                    <iframe id="videoPlayerFrame" src="" allow="autoplay; fullscreen" allowfullscreen></iframe>
+                    <video id="directVideoPlayer" controls style="display:none;"></video>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+    <footer class="site-footer">
+        <p><strong>DDU-GKY Retail Operations Training Platform | Sector Skill Council: RASCI</strong></p>
+        <p>পাঠ্যক্রম সহায়ক ডিজিটাল ইন্টারফেস। সমস্ত অধিকার সংরক্ষিত।</p>
+    </footer>
+
+    <script src="videos.js"></script>
+    <script>
+        var textbookData = {
+            "uD14_1": "<h4>১৪.১ টাইপিং কেন গুরুত্বপূর্ণ:</h4><p>টাইপিংয়ে নির্ভুলতা অপরিহার্য।</p><p>টাইপিং ব্যবহার হয় দলিল তৈরি, পণ্যের তথ্য লেখা, রেকর্ড রাখা ও ডিজিটাল যোগাযোগে। নির্ভুলতা অপরিহার্য, কারণ ভুল পণ্য-কোড, পরিমাণ বা ক্রেতার তথ্য কর্মস্থলে সমস্যা তৈরি করতে পারে।</p>",
+            "uD14_2": "<h4>১৪.২ কিবোর্ডের বিন্যাস:</h4><p>কিবোর্ডে অক্ষর, সংখ্যা, যতিচিহ্ন, ফাংশন ও বিশেষ কী থাকে।</p><p>কিবোর্ডে অক্ষর, সংখ্যা ও যতিচিহ্নের কী, ফাংশন কী এবং Enter, Shift, Tab, Backspace, Delete ও Space-এর মতো বিশেষ কী থাকে। বিভিন্ন ডিভাইসে বিন্যাস সামান্য আলাদা হতে পারে।</p>",
+            "uD14_3": "<h4>১৪.৩ বসার ভঙ্গি ও হাতের অবস্থান:</h4><p>আরামে বসুন, কবজি সোজা রাখুন এবং আঙুল হোম-রো কী-তে রাখুন।</p><p>আরামে বসুন; পিঠ ঠেকিয়ে রাখুন এবং কাঁধ শিথিল রাখুন। কবজি সোজা রাখুন এবং আঙুল হালকাভাবে হোম-রো কী-র ওপর রাখুন। অকারণে জোরে কী চাপবেন না এবং মাঝে মাঝে ছোট বিরতি নিন।</p>",
+            "uD14_4": "<h4>১৪.৪ গতির আগে নির্ভুলতা:</h4><p>শুরুতে কী খুঁজে নিন এবং নির্ভুলভাবে শব্দ টাইপ করুন।</p><p>যারা নতুন, তারা আগে কী-গুলো খুঁজে নিন এবং নির্ভুলভাবে শব্দ টাইপ করুন। অনুশীলনে কী-গুলোর সাথে পরিচয় বাড়ে এবং কিবোর্ডের দিকে তাকানোর দরকার কমে। গতি মাপা হতে পারে প্রতি মিনিটে শব্দ (words per minute) হিসেবে, তবে পরীক্ষার পদ্ধতি বুঝে নিতে হবে।</p>",
+            "uD14_5": "<h4>১৪.৫ অনুশীলন ও সময় ধরে টেস্ট:</h4><p>অক্ষর থেকে শব্দ, বাক্য ও কাজের অনুচ্ছেদে এগোন।</p><p>অক্ষর থেকে শব্দ, বাক্য এবং কাজের ছোট অনুচ্ছেদে এগিয়ে যান। অনুশীলনে পণ্যের নাম, তারিখ ও পরিমাণ রাখুন। সময় ধরে টেস্টের সময় স্থির গতিতে কাজ করুন এবং পরে গতি ও নির্ভুলতা দুটোই দেখুন। লক্ষ্য হলো উন্নতি মাপা, শিক্ষার্থীদের নিরুৎসাহিত করা নয়।</p>",
+            "uD14_6": "<h4>১৪.৬ প্রশিক্ষক-নির্দেশিত কার্যক্রম ও মূল্যায়ন:</h4><p>দুই ঘণ্টার (১২০ মিনিট) এই সেশন কীভাবে ভাগ করা আছে, কী মূল্যায়ন হবে এবং কী ফলাফল জমা দিতে হবে তা এখানে দেখুন।</p><h4>সময়-ভাগ:</h4><ul><li><strong>১০ মিনিট:</strong> টাইপিংয়ের গুরুত্ব ব্যাখ্যা এবং কিবোর্ডের বিন্যাস পরিচয়।</li><li><strong>১৫ মিনিট:</strong> বসার ভঙ্গি, হোম-রো কী-তে আঙুল রাখা এবং সাধারণ কী দেখানো।</li><li><strong>২০ মিনিট:</strong> নির্ভুলতাকে অগ্রাধিকার দিয়ে অক্ষর, শব্দ ও ছোট বাক্যাংশ টাইপ অনুশীলন।</li><li><strong>২০ মিনিট:</strong> পণ্যের নাম, পরিমাণ ও তারিখসহ একটি রিটেল-সংক্রান্ত অনুচ্ছেদ টাইপ করা।</li><li><strong>১০ মিনিট:</strong> টেস্টের পদ্ধতি, সময়সীমা ও নম্বর দেওয়ার নিয়ম ব্যাখ্যা।</li><li><strong>২০ মিনিট:</strong> সবার জন্য একই শর্তে সময় ধরে টাইপিং টেস্ট নেওয়া।</li><li><strong>১৫ মিনিট:</strong> ফলাফল পর্যালোচনা, ভুল চিহ্নিত করা এবং একটি ছোট অনুচ্ছেদ আবার অনুশীলন।</li><li><strong>১০ মিনিট:</strong> অগ্রগতি লিখে রাখা এবং আরও অনুশীলনের পরামর্শ দেওয়া।</li></ul><div class='tip-box'><strong>মূল্যায়ন ও প্রত্যাশিত শিক্ষার্থী-ফলাফল</strong><ul><li>একটি টাইপিং টেস্ট রেকর্ড, যাতে সময়, গতির মাপ, নির্ভুলতা ও সাধারণ ভুলগুলো লেখা আছে।</li></ul></div><div class='highlight-box'><strong>প্রশিক্ষকের প্রয়োজনীয় উপকরণ:</strong><ul><li>কিবোর্ডসহ কম্পিউটার, ওয়ার্ড প্রসেসর বা টাইপিং সফটওয়্যার, অনুশীলনের অনুচ্ছেদ ও স্কোর শিট।</li></ul></div>",
+            "uD14_7": "<h4>১৪.৭ সামগ্রিক মূল্যায়ন পরিকল্পনা ও প্রশিক্ষকের নির্দেশিকা:</h4><p>১৪টি মডিউলের মূল্যায়ন-প্রমাণ একনজরে দেখুন এবং জানুন প্রশিক্ষক কীভাবে সেশন পরিচালনা করবেন ও কী কী সতর্কতা মানবেন।</p><ul><li><strong>কম্পিউটারের মৌলিক বিষয়:</strong> লেবেল করা ডায়াগ্রাম এবং হার্ডওয়্যার, সফটওয়্যার, ইনপুট ও আউটপুট ডিভাইসের সঠিক শনাক্তকরণ।</li><li><strong>MS Word:</strong> ফরম্যাট করা নোটিশ, টেবিল ও বায়োডাটা সঠিকভাবে সংরক্ষিত; প্রিন্ট সেটিং বোঝা।</li><li><strong>MS Excel:</strong> নির্ভুল ডেটা এন্ট্রি, সর্টিং, ফিল্টারিং, সহজ ফর্মুলা ও চার্ট ব্যাখ্যা।</li><li><strong>ইন্টারনেট ও ইমেল:</strong> সার্চ ওয়ার্কশিট এবং নিরাপদ অ্যাটাচমেন্টসহ সঠিক কাঠামোর ইমেল।</li><li><strong>ডিজিটাল পেমেন্ট ও সাইবার নিরাপত্তা:</strong> পেমেন্ট ও ফিশিং পরিস্থিতিতে সঠিক সাড়া; নিরাপত্তা চেকলিস্ট।</li><li><strong>সরকারি সেবা ও জব পোর্টাল:</strong> সেবা-ম্যাপিং ওয়ার্কশিট, নমুনা প্রোফাইল ও ভ্যাকেন্সি বিশ্লেষণ চেকলিস্ট।</li><li><strong>বারকোড স্ক্যানার:</strong> সঠিক স্ক্যানিং পদ্ধতি এবং নকল (ডামি) পণ্যের স্ক্যান লগ।</li><li><strong>মোবাইল অ্যাপ:</strong> নমুনা ব্যবসায়িক বার্তা, স্প্রেডশিট এন্ট্রি ও পূরণ করা ফর্ম।</li><li><strong>টাইপিং:</strong> সময়, গতি-পরিমাপ, নির্ভুলতা ও সাধারণ ভুলসহ টাইপিং টেস্টের রেকর্ড।</li></ul><h4>প্রশিক্ষকের নির্দেশিকা ও সতর্কতা:</h4><div class='tip-box'><strong>প্রশিক্ষকের জন্য</strong><ul><li>প্রতিটি কাজ শিক্ষার্থীদের অনুশীলনের আগে নিজে দেখিয়ে দিন। ডিভাইস বা ইন্টারনেট কম থাকলে শিক্ষার্থীরা জোড়ায় কাজ করতে পারে অথবা ছাপা স্ক্রিনশট, নকল ফর্ম ও নমুনা ডেটাসেট ব্যবহার করতে পারে। প্রত্যেক শিক্ষার্থী যেন ডিভাইস চালানোর সুযোগ পায় ও প্রত্যাশিত ফলাফল জমা দেয়, তা নিশ্চিত করুন।</li><li>ব্যাংকিং, ডিজিটাল পেমেন্ট, পরিচয়-সেবা, জব পোর্টাল ও ক্রেতার রেকর্ড নিয়ে অনুশীলনে কাল্পনিক তথ্য ব্যবহার করুন। শিক্ষার্থীদের আধার নম্বর, ব্যাংকের তথ্য, UPI PIN, পাসওয়ার্ড, OTP বা অন্য কোনো গোপন তথ্য বলতে বলবেন না। ক্লাসের অনুশীলনে কোনো আসল আর্থিক লেনদেন করাবেন না।</li><li>সরকারি সেবা ও অনলাইন পোর্টালের ক্ষেত্রে শুধু অফিসিয়াল ওয়েবসাইট বা অ্যাপ দেখান। পোর্টালের সুবিধা, নিবন্ধনের ধাপ, যোগ্যতার শর্ত ও সেবার উপলব্ধতা বদলাতে পারে; ক্লাসের আগে প্রাসঙ্গিক অফিসিয়াল উৎস থেকে চলতি নির্দেশনা যাচাই করে নিন। কর্মস্থলের অ্যাপ্লিকেশনে নিয়োগকর্তার ডেটা-সুরক্ষা ও ডিভাইস-ব্যবহার নীতি মানুন।</li><li>প্রতিটি দুই ঘণ্টার পরিকল্পনায় ব্যাখ্যা, প্রদর্শন, শিক্ষার্থীর অনুশীলন, মতামত ও মূল্যায়ন আছে। প্রস্তাবিত সময় মডিউলপ্রতি মোট ১২০ মিনিট। নির্ধারিত শেখার ফলাফল না কমিয়ে প্রত্যাশিত ফলাফলের ভিত্তিতে অতিরিক্ত অনুশীলন দেওয়া যেতে পারে।</li></ul></div><p><strong>সূত্র:</strong> ১৪টি বিষয়ের শিরোনাম, দিন-নম্বর, দুই ঘণ্টা করে বরাদ্দ এবং মোড কোড পিরিয়ড ৩-এর IT / Digital Skills সময়সূচি অনুযায়ী। ব্যাখ্যামূলক পাঠ, উদাহরণ, কার্যক্রমের সময় ও মূল্যায়ন-প্রস্তাব নির্ধারিত ২৮ ঘণ্টা সমর্থনের জন্য প্রস্তুত শিক্ষামূলক সম্প্রসারণ।</p>"
+};
+
+        var audioCandidateMatrix = {
+            "intro": [
+                        "audio_u14_0.mp3",
+                        "audio_u14_0.m4a",
+                        "audio_u14_0.mpeg",
+                        "audio_u14_0"
+            ],
+            "uD14_1": [
+                        "audio_u14_1.mp3",
+                        "audio_u14_1.m4a",
+                        "audio_u14_1.mpeg",
+                        "audio_u14_1"
+            ],
+            "uD14_2": [
+                        "audio_u14_2.mp3",
+                        "audio_u14_2.m4a",
+                        "audio_u14_2.mpeg",
+                        "audio_u14_2"
+            ],
+            "uD14_3": [
+                        "audio_u14_3.mp3",
+                        "audio_u14_3.m4a",
+                        "audio_u14_3.mpeg",
+                        "audio_u14_3"
+            ],
+            "uD14_4": [
+                        "audio_u14_4.mp3",
+                        "audio_u14_4.m4a",
+                        "audio_u14_4.mpeg",
+                        "audio_u14_4"
+            ],
+            "uD14_5": [
+                        "audio_u14_5.mp3",
+                        "audio_u14_5.m4a",
+                        "audio_u14_5.mpeg",
+                        "audio_u14_5"
+            ],
+            "uD14_6": [
+                        "audio_u14_6.mp3",
+                        "audio_u14_6.m4a",
+                        "audio_u14_6.mpeg",
+                        "audio_u14_6"
+            ],
+            "uD14_7": [
+                        "audio_u14_7.mp3",
+                        "audio_u14_7.m4a",
+                        "audio_u14_7.mpeg",
+                        "audio_u14_7"
+            ]
+};
+
+        var allUnitKeys = ["uD14_1", "uD14_2", "uD14_3", "uD14_4", "uD14_5", "uD14_6", "uD14_7"];
+        var currentActiveUnit = "uD14_1";
+
+        function storageKeyForUnit(unitKey) {
+            return "ddug_dskill_m14_vid_" + unitKey;
+        }
+
+        function getSavedTrainerUrl(unitKey) {
+            try {
+                return (localStorage.getItem(storageKeyForUnit(unitKey)) || "").trim();
+            } catch (e) {
+                return "";
+            }
+        }
+
+        function setSavedTrainerUrl(unitKey, url) {
+            try {
+                if (url) {
+                    localStorage.setItem(storageKeyForUnit(unitKey), url.trim());
+                } else {
+                    localStorage.removeItem(storageKeyForUnit(unitKey));
+                }
+            } catch (e) {}
+        }
+            refreshTrainerHubUI();
+
+
+        function refreshTrainerHubUI() {
+            var selectEl = document.getElementById('hubUnitSelect'); 
+            var inputEl = document.getElementById('hubVideoUrlInput');
+            var statusEl = document.getElementById('trainerHubStatus');
+            if (!selectEl || !inputEl || !statusEl) return;
+
+            var selectedUnit = selectEl.value;
+            inputEl.value = getSavedTrainerUrl(selectedUnit);
+
+            var savedCount = 0;
+            for (var i = 0; i < allUnitKeys.length; i++) {
+                var k = allUnitKeys[i];
+                var hasUrl = !!getSavedTrainerUrl(k);
+                if (hasUrl) savedCount++;
+
+                var badgeBtns = document.querySelectorAll('[data-unit-badge="' + k + '"]');
+                for (var j = 0; j < badgeBtns.length; j++) {
+                    if (hasUrl) {
+                        badgeBtns[j].classList.add('has-saved');
+                        badgeBtns[j].innerText = '✓ ট্রেইনার ভিডিও (সেভড)';
+                    } else {
+                        badgeBtns[j].classList.remove('has-saved');
+                        badgeBtns[j].innerText = '➕ ট্রেইনার ভিডিও';
+                    }
+                }
+            }
+            statusEl.innerText = toBn(savedCount) + ' / ' + toBn(allUnitKeys.length) + ' সেকশনে কাস্টম লিংক সেভড';
+        }
+
+        function onHubUnitChange() {
+            var selectEl = document.getElementById('hubUnitSelect');
+            var inputEl = document.getElementById('hubVideoUrlInput');
+            if (selectEl && inputEl) {
+                inputEl.value = getSavedTrainerUrl(selectEl.value);
+            }
+        }
+
+        function saveHubVideo() {
+            var selectEl = document.getElementById('hubUnitSelect');
+            var inputEl = document.getElementById('hubVideoUrlInput');
+            var unitKey = selectEl.value;
+            var val = inputEl.value.trim();
+
+            if (!val) {
+                alert("দয়া করে একটি YouTube বা Google Drive ভিডিও লিংক পেস্ট করুন।");
+                return;
+            }
+            setSavedTrainerUrl(unitKey, val);
+            alert("এই সেকশনের ভিডিও লিংক মডিউল ফোল্ডারে (videos.js ফাইলে) সেভ করা হচ্ছে।");
+        }
+
+        function previewHubVideo() {
+            var selectEl = document.getElementById('hubUnitSelect');
+            var inputEl = document.getElementById('hubVideoUrlInput');
+            var unitKey = selectEl.value;
+            var unitLabel = selectEl.options[selectEl.selectedIndex].text;
+            var val = inputEl.value.trim() || getSavedTrainerUrl(unitKey);
+
+            if (!val) {
+                alert("এই সেকশনের জন্য এখনো কোনো লিংক সেভ করা হয়নি।");
+                return;
+            }
+            setSavedTrainerUrl(unitKey, val);
+            openVideo(val, unitLabel + " (ট্রেইনার ভিডিও)", unitKey);
+        }
+
+        function resetHubVideo() {
+            var selectEl = document.getElementById('hubUnitSelect');
+            var unitKey = selectEl.value;
+            setSavedTrainerUrl(unitKey, "");
+            document.getElementById('hubVideoUrlInput').value = "";
+            alert("এই সেকশনের সেভ করা লিংক মুছে মুছে ফেলা হয়েছে।");
+        }
+
+        function playAudioTrack(key, title) {
+            var globalAudioPlayer = document.getElementById('globalAudioPlayer');
+            var bottomAudioBar = document.getElementById('bottomAudioBar');
+            var playerTrackTitle = document.getElementById('playerTrackTitle');
+            var playerStatusSub = document.getElementById('playerStatusSub');
+
+            bottomAudioBar.classList.add('active');
+            playerTrackTitle.innerText = '🎙️ ' + title;
+            playerStatusSub.innerText = 'ফাইল খোঁজা হচ্ছে...';
+
+            var candidates = audioCandidateMatrix[key] || ["audio_u14_1.mp3"];
+            var attemptIndex = 0;
+
+            function tryNextCandidate() {
+                if (attemptIndex < candidates.length) {
+                    var currentFile = candidates[attemptIndex];
+                    attemptIndex++;
+                    globalAudioPlayer.src = currentFile;
+                    globalAudioPlayer.play().then(function() {
+                        playerStatusSub.innerText = 'সক্রিয় ফাইল: ' + currentFile;
+                        playerStatusSub.style.color = '#86efac';
+                    }).catch(function() {
+                        tryNextCandidate();
+                    });
+                } else {
+                    playerStatusSub.innerText = '⚠️ ফোল্ডারে ' + candidates[0] + ' ফাইলটি পাওয়া যায়নি। রেকর্ড করে ফোল্ডারে রাখুন বা ফাইল লোড চাপুন।';
+                    playerStatusSub.style.color = '#fca5a5';
+                }
+            }
+
+            tryNextCandidate();
+        }
+
+        function manualLoadAudio(event) {
+            var file = event.target.files[0];
+            if (file) {
+                var globalAudioPlayer = document.getElementById('globalAudioPlayer');
+                var objectUrl = URL.createObjectURL(file);
+                globalAudioPlayer.src = objectUrl;
+                globalAudioPlayer.play();
+                document.getElementById('playerTrackTitle').innerText = '🎙️ ম্যানুয়াল প্লেব্যাক';
+                document.getElementById('playerStatusSub').innerText = 'চলছে: ' + file.name;
+                document.getElementById('playerStatusSub').style.color = '#86efac';
+            }
+        }
+
+        function closeBottomBar() {
+            document.getElementById('globalAudioPlayer').pause();
+            document.getElementById('bottomAudioBar').classList.remove('active');
+        }
+
+        function openDetail(key) {
+            var titleMap = {
+                "uD14_1": "ইউনিট ১৪.১: টাইপিং কেন গুরুত্বপূর্ণ (বিস্তারিত পাঠ)",
+                "uD14_2": "ইউনিট ১৪.২: কিবোর্ডের বিন্যাস (বিস্তারিত পাঠ)",
+                "uD14_3": "ইউনিট ১৪.৩: বসার ভঙ্গি ও হাতের অবস্থান (বিস্তারিত পাঠ)",
+                "uD14_4": "ইউনিট ১৪.৪: গতির আগে নির্ভুলতা (বিস্তারিত পাঠ)",
+                "uD14_5": "ইউনিট ১৪.৫: অনুশীলন ও সময় ধরে টেস্ট (বিস্তারিত পাঠ)",
+                "uD14_6": "ইউনিট ১৪.৬: প্রশিক্ষক-নির্দেশিত কার্যক্রম ও মূল্যায়ন (বিস্তারিত পাঠ)",
+                "uD14_7": "ইউনিট ১৪.৭: সামগ্রিক মূল্যায়ন পরিকল্পনা ও প্রশিক্ষকের নির্দেশিকা (বিস্তারিত পাঠ)"
+};
+            document.getElementById('modalTitle').innerText = titleMap[key] || "বিস্তারিত পাঠ";
+            document.getElementById('modalText').innerHTML = textbookData[key] || "<p>তথ্য লোড হচ্ছে...</p>";
+            document.getElementById('detailModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function extractYouTubeEmbed(url) {
+            var ytId = "";
+            if (url.indexOf("shorts/") !== -1) ytId = url.split("shorts/")[1].split("?")[0].split("/")[0];
+            else if (url.indexOf("v=") !== -1) ytId = url.split("v=")[1].split("&")[0];
+            else if (url.indexOf("youtu.be/") !== -1) ytId = url.split("youtu.be/")[1].split("?")[0];
+            else if (url.indexOf("embed/") !== -1) ytId = url.split("embed/")[1].split("?")[0];
+            else if (/^[a-zA-Z0-9_-]{11}$/.test(url)) ytId = url;
+            return ytId ? "https://www.youtube.com/embed/" + ytId + "?autoplay=1" : "";
+        }
+
+        function openVideo(videoSource, title, unitKey) {
+            if (unitKey) currentActiveUnit = unitKey;
+
+            var savedUrl = unitKey ? getSavedTrainerUrl(unitKey) : "";
+            var raw = (savedUrl || videoSource || "").trim();
+
+            document.getElementById('videoModalTitle').innerText = savedUrl ? (title + " [সেভড ট্রেইনার ভিডিও]") : title;
+            var _tv = document.getElementById('trainerVideoUrlInput'); if (_tv) _tv.value = savedUrl;
+
+            var iframe = document.getElementById('videoPlayerFrame');
+            var vidTag = document.getElementById('directVideoPlayer');
+
+            if (raw.indexOf("blob:") === 0) {
+                iframe.style.display = "none";
+                iframe.src = "";
+                vidTag.style.display = "block";
+                vidTag.src = raw;
+                vidTag.play().catch(function() {});
+                document.getElementById('videoModal').classList.add('active');
+                document.body.style.overflow = 'hidden';
+                return;
+            }
+
+            vidTag.pause();
+            vidTag.style.display = "none";
+            vidTag.src = "";
+            iframe.style.display = "block";
+
+            if (raw.indexOf("drive.google.com") !== -1) {
+                var m = raw.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || raw.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+                if (m && m[1]) {
+                    iframe.src = "https://drive.google.com/file/d/" + m[1] + "/preview";
+                } else {
+                    iframe.src = raw;
+                }
+            } else {
+                var ytEmbed = extractYouTubeEmbed(raw);
+                iframe.src = ytEmbed || raw;
+            }
+
+            document.getElementById('videoModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeVideoModal() {
+            var iframe = document.getElementById('videoPlayerFrame');
+            var vidTag = document.getElementById('directVideoPlayer');
+            iframe.src = "";
+            vidTag.pause();
+            vidTag.src = "";
+            document.getElementById('videoModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function applyTrainerVideoInput() {
+            var inputVal = document.getElementById('trainerVideoUrlInput').value.trim();
+            if (inputVal) {
+                setSavedTrainerUrl(currentActiveUnit, inputVal);
+                openVideo(inputVal, "ট্রেইনার ভিডিও লেকচার (" + currentActiveUnit.toUpperCase() + ")", currentActiveUnit);
+            } else {
+                alert("দয়া করে একটি সঠিক ভিডিও লিংক দিন।");
+            }
+        }
+
+        function loadLocalTrainerVideo(event) {
+            var file = event.target.files[0];
+            if (file) {
+                var iframe = document.getElementById('videoPlayerFrame');
+                var vidTag = document.getElementById('directVideoPlayer');
+                iframe.style.display = "none";
+                iframe.src = "";
+                vidTag.style.display = "block";
+                vidTag.src = URL.createObjectURL(file);
+                vidTag.play();
+                document.getElementById('videoModalTitle').innerText = "ট্রেইনার ভিডিও: " + file.name;
+            }
+        }
+
+        function promptAddTrainerVideo(unitKey) {
+            currentActiveUnit = unitKey;
+            var existing = getSavedTrainerUrl(unitKey);
+            var link = prompt("YouTube বা Google Drive ভিডিও লিংক পেস্ট করুন (এটি মডিউল ফোল্ডারে সেভ হবে):", existing);
+            if (link === null) return;
+            var trimmed = link.trim();
+            setSavedTrainerUrl(unitKey, trimmed);
+            if (trimmed) {
+                openVideo(trimmed, "ট্রেইনার ভিডিও লেকচার (" + unitKey.toUpperCase() + ")", unitKey);
+            }
+        } 
+
+        function syncChecklist() {
+            var items = document.querySelectorAll('.chk-item');
+            var checkedCount = 0;
+            for (var i = 0; i < items.length; i++) {
+                var chk = items[i].querySelector('input');
+                if (chk.checked) { items[i].classList.add('checked'); checkedCount++; }
+                else { items[i].classList.remove('checked'); }
+            }
+            var pct = Math.round((checkedCount / items.length) * 100);
+            document.getElementById('chkBar').style.width = pct + '%';
+            document.getElementById('chkStatus').innerText = toBn(checkedCount) + ' / ' + toBn(items.length) + ' টি সম্পন্ন';
+        }
+
+        function toBn(n) { return String(n).replace(/[0-9]/g, function(d) { return "০১২৩৪৫৬৭৮৯".charAt(d); }); }
+
+        function toggleQA(btn) {
+            var item = btn.closest('.qa-item');
+            var open = item.classList.toggle('open');
+            btn.innerText = open ? 'উত্তর লুকান' : 'উত্তর দেখুন';
+        }
+
+        function answerTF(btn, val) {
+            var item = btn.closest('.tf-item');
+            var correct = item.getAttribute('data-ans') === 't';
+            var ok = (val === correct);
+            item.classList.remove('right', 'wrong');
+            item.classList.add(ok ? 'right' : 'wrong');
+            item.setAttribute('data-ok', ok ? '1' : '0');
+            item.querySelector('.tf-fb').innerText = (ok ? '✔ সঠিক উত্তর! ' : '✘ ভুল উত্তর। ') + item.getAttribute('data-fb');
+            var all = document.querySelectorAll('.tf-item'), done = 0, good = 0;
+            for (var i = 0; i < all.length; i++) {
+                if (all[i].hasAttribute('data-ok')) { done++; if (all[i].getAttribute('data-ok') === '1') good++; }
+            }
+            document.getElementById('tfScore').innerText = 'আপনার স্কোর: ' + toBn(good) + ' / ' + toBn(all.length) + (done === all.length ? ' — সম্পন্ন!' : '');
+        }
+
+        window.onclick = function(e) {
+            if (e.target.classList.contains('modal-overlay')) {
+                closeModal('detailModal');
+                closeVideoModal();
+            }
+        };
+
+        refreshTrainerHubUI();
+    </script>
+    <script src="video-store.js"></script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('../sw.js',{updateViaCache:'none'}).then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}</script>
+</body>
+</html>
